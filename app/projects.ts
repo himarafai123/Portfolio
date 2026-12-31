@@ -22,6 +22,28 @@ export const projects = [
     ],
   },
   {
+    slug: "linewatch",
+    name: "Linewatch",
+    url: "https://himarafai123.github.io/Linewatch/",
+    art: "linewatch-cover.webp",
+    tag: "Self-hosted uptime monitoring and incident response",
+    tech: "Next.js · TypeScript · Django · Celery · PostgreSQL",
+    lead: "One failed request could be a temporary glitch. When should it wake someone up?",
+    why: "While deploying my projects, I found myself checking each site by hand. I built Linewatch to show when a service stopped responding, how long it stayed down and what the team did about it.",
+    architecture:
+      "Celery Beat schedules HTTPS checks. Workers get their jobs through Redis and save the results in PostgreSQL. Django Channels tells the Next.js dashboard when to fetch fresh data from Django REST Framework. The interactive demo uses sample data. The full application runs with Docker Compose.",
+    challenge:
+      "The first failure marks a service as degraded. The second opens an incident and queues an email. A database constraint keeps two workers from opening duplicate incidents for the same service. The next successful check closes the incident and records the recovery.",
+    security:
+      "Only approved hosts can be monitored. Workers check the resolved IP addresses, reject private destinations and skip redirects. The public status page leaves out endpoint URLs, team identities and investigation notes.",
+    next: "I would add a second monitoring location to help distinguish a regional connection problem from a wider outage.",
+    captions: [
+      "The demo dashboard shows response times and recent activity. Select a monitor and simulate an outage to see how the team is alerted.",
+      "An owner chooses which services to publish. Identity stays private in this example.",
+      "Visitors can check service health, maintenance windows and the time of the last recovery without signing in.",
+    ],
+  },
+  {
     slug: "reclaim",
     name: "Reclaim",
     url: "https://reclaim-seven-bay.vercel.app/",

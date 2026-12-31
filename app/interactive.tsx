@@ -45,7 +45,7 @@ export function Live({ p }: { p: Project }) {
       rel="noopener noreferrer"
       aria-label={"Open " + p.name + " in a new tab"}
     >
-      {p.slug === "briefcove" ? "Open demo" : "Visit website"}
+      {p.slug === "linewatch" ? "Interactive demo" : p.slug === "briefcove" ? "Open demo" : "Visit website"}
     </a>
   ) : null;
 }

@@ -28,6 +28,11 @@ export default async function Story({ params }: Props) {
         </div>
         <div className="buttons">
           <Live p={p} />
+          {p.slug === "linewatch" && (
+            <a href="https://github.com/himarafai123/Linewatch/tree/main/server/monitoring" target="_blank" rel="noopener noreferrer">
+              Backend code
+            </a>
+          )}
           {p.url ? (
             <a
               className="action"
@@ -35,7 +40,7 @@ export default async function Story({ params }: Props) {
               target="_blank"
               rel="noopener"
             >
-              View code
+              {p.slug === "linewatch" ? "GitHub" : "View code"}
             </a>
           ) : (
             <span>In development</span>
